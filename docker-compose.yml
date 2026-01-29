@@ -1,0 +1,20 @@
+# LinkExpert - Docker Compose configuration
+# This configuration is designed for local builds.
+# Run with: docker compose up -d --build
+
+volumes:
+  linkexpert-cache:
+  linkexpert-data:
+
+
+services:
+  linkexpert:
+    container_name: linkexpert
+    build: ./
+    image: linkexpert:${LINKEXPERT_DOCKER_TAG:-latest}
+    ports:
+      - "8332:80"
+    volumes:
+      - linkexpert-cache:/var/www/shaarli/cache
+      - linkexpert-data:/var/www/shaarli/data
+    restart: unless-stopped
